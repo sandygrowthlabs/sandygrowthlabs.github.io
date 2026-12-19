@@ -1,7 +1,0 @@
-'use strict';
-const menu=document.querySelector('.menu'), nav=document.querySelector('#navlinks');
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});document.querySelectorAll('.project').forEach(p=>p.hidden=button.dataset.filter!=='all'&&p.dataset.category!==button.dataset.filter);}));
-document.querySelector('#year').textContent=new Date().getFullYear();
-document.querySelector('#contact-form').addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget);const subject='Portfolio enquiry: '+data.get('interest');const body=`Name: ${data.get('name')}\nEmail: ${data.get('email')}\nInterest: ${data.get('interest')}\n\n${data.get('message')}`;document.querySelector('#form-status').textContent='If your email app does not open, use the email address shown on this page.';window.location.href='mailto:sudarshandanda1203@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});
